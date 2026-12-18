@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satnam Singh — Programmer (DoIT&C, Govt. of Rajasthan) | Civic-Tech & Full-Stack Architect</title>
+    <meta name="description" content="Official & Technical Portfolio of Satnam Singh, Programmer in the Department of Information Technology & Communication (DoIT&C), Government of Rajasthan, posted at Panchayat Samiti Padampur, Sri Ganganagar.">
+
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        civic: {
+                            dark: '#0B1120',
+                            card: '#111827',
+                            surface: '#1E293B',
+                            blue: '#3B82F6',
+                            indigo: '#4F46E5',
+                            emerald: '#10B981',
+                            amber: '#F59E0B',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Topographic / GIS Blueprint Grid Background */
+        .bg-gis-grid {
+            background-size: 44px 44px;
+            background-image: 
+                linear-gradient(to right, rgba(59, 130, 246, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(59, 130, 246, 0.08) 1px, transparent 1px);
+        }
+        .dark .bg-gis-grid {
+            background-image: 
+                linear-gradient(to right, rgba(59, 130, 246, 0.1) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(59, 130, 246, 0.1) 1px, transparent 1px);
+        }
+
+        /* Subtle GIS Contour Overlay */
+        .gis-radial-glow {
+            background: radial-gradient(circle at 75% 25%, rgba(59, 130, 246, 0.14), transparent 55%),
+                        radial-gradient(circle at 20% 75%, rgba(16, 185, 129, 0.08), transparent 50%);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B1120;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3B82F6;
+        }
+
+        /* Reveal on scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-civic-dark dark:text-slate-100 font-sans antialiased selection:bg-blue-500/30 selection:text-blue-400 transition-colors duration-300">
+
+    <!-- Toast Notification Container (Replaces alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- =========================================================
+         1. STICKY GLASSMORPHIC NAVIGATION BAR
+    ========================================================== -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-xl bg-white/80 dark:bg-civic-dark/85 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand / Monogram -->
+                <a href="#top" class="flex items-center gap-3 group">
+                    <div class="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 via-indigo-600 to-emerald-500 text-white font-display font-extrabold text-lg shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform">
+                        SS
+                        <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-white dark:border-civic-dark"></span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-display font-bold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">Satnam Singh</span>
+                            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
+                                DoIT&C • Govt. of RJ
+                            </span>
+                        </div>
+                        <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Civic-Tech & Full-Stack Architect</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-1 text-sm font-medium">
+                    <a href="#about" class="px-3.5 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">About</a>
+                    <a href="#governance" class="px-3.5 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">Career & Governance</a>
+                    <a href="#stack" class="px-3.5 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">Tech Stack</a>
+                    <a href="#projects" class="px-3.5 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">Web & GIS Systems</a>
+                    <a href="#mobile-apps" class="px-3.5 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">Mobile Apps</a>
+                    <a href="#contact" class="px-3.5 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">Contact</a>
+                </nav>
+
+                <!-- Theme Toggle & Mobile Menu Button -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button id="theme-toggle" aria-label="Toggle Dark or Light Mode" class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-100/80 dark:bg-civic-card hover:border-blue-500/50 text-slate-700 dark:text-slate-200 text-xs font-mono transition shadow-sm">
+                        <i data-lucide="sun" class="w-4 h-4 hidden dark:inline text-amber-400"></i>
+                        <i data-lucide="moon" class="w-4 h-4 inline dark:hidden text-indigo-600"></i>
+                        <span class="hidden sm:inline dark:hidden">Gov Light</span>
+                        <span class="hidden dark:sm:inline">Command Dark</span>
+                    </button>
+
+                    <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="lg:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-civic-card text-slate-700 dark:text-slate-200">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-civic-dark px-4 pt-3 pb-5 space-y-1">
+            <a href="#about" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">About</a>
+            <a href="#governance" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Career & Governance</a>
+            <a href="#stack" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Tech Stack</a>
+            <a href="#projects" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Web & GIS Systems</a>
+            <a href="#mobile-apps" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Mobile Apps</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Contact</a>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         2. HERO SECTION (GIS GRID + INTERACTIVE SYSTEM TERMINAL)
+    ========================================================== -->
+    <section id="top" class="relative overflow-hidden bg-gis-grid gis-radial-glow border-b border-slate-200/80 dark:border-slate-800/80 pt-12 pb-20 sm:pt-16 sm:pb-28">
+        <!-- Decorative Topographic SVG Contours -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-25 dark:opacity-20" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="topo-circles" width="600" height="600" patternUnits="userSpaceOnUse">
+                    <circle cx="450" cy="180" r="120" fill="none" stroke="#3B82F6" stroke-width="0.8" stroke-dasharray="4 4"/>
+                    <circle cx="450" cy="180" r="210" fill="none" stroke="#10B981" stroke-width="0.6"/>
+                    <circle cx="450" cy="180" r="300" fill="none" stroke="#F59E0B" stroke-width="0.5" stroke-dasharray="8 6"/>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#topo-circles)"/>
+        </svg>
+
+        <div id="about" class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Left Column: Civic Identity & Value Proposition -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Official Status Badge -->
+                    <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-blue-500/10 dark:bg-blue-500/15 border border-blue-500/30 text-blue-700 dark:text-blue-300 text-xs sm:text-sm font-mono">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                        </span>
+                        <span>Programmer • DoIT&C, Government of Rajasthan</span>
+                    </div>
+
+                    <!-- Main Headline -->
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.12] tracking-tight text-slate-900 dark:text-white">
+                        Satnam Singh — Building 
+                        <span class="bg-gradient-to-r from-blue-600 via-indigo-500 to-emerald-500 dark:from-blue-400 dark:via-indigo-400 dark:to-emerald-400 bg-clip-text text-transparent">
+                            Digital Governance, GIS Platforms
+                        </span> 
+                        &amp; Full-Stack Civic Systems.
+                    </h1>
+
+                    <!-- Subheadline -->
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                        Bridging grassroots public administration at <strong class="text-slate-900 dark:text-white font-semibold">Panchayat Samiti Padampur (District Sri Ganganagar)</strong> with production-grade full-stack engineering. Architecting spatial land &amp; tax platforms, agricultural water scheduling systems, and cross-platform mobile applications that serve citizens and field officers across Rajasthan.
+                    </p>
+
+                    <!-- Key Metrics Strip -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-2 max-w-xl">
+                        <div class="p-3.5 rounded-2xl bg-white/80 dark:bg-civic-card/90 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="font-mono text-xs text-slate-500 dark:text-slate-400">Current Post</div>
+                            <div class="font-display font-bold text-base sm:text-lg text-amber-600 dark:text-amber-400 mt-0.5">Programmer</div>
+                            <div class="text-[11px] text-slate-500 dark:text-slate-400">DoIT&amp;C Cadre</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white/80 dark:bg-civic-card/90 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="font-mono text-xs text-slate-500 dark:text-slate-400">Public Service</div>
+                            <div class="font-display font-bold text-base sm:text-lg text-emerald-600 dark:text-emerald-400 mt-0.5">13+ Years</div>
+                            <div class="text-[11px] text-slate-500 dark:text-slate-400">Since Nov 13, 2013</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white/80 dark:bg-civic-card/90 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="font-mono text-xs text-slate-500 dark:text-slate-400">Jurisdiction</div>
+                            <div class="font-display font-bold text-base sm:text-lg text-blue-600 dark:text-blue-400 mt-0.5">Padampur</div>
+                            <div class="text-[11px] text-slate-500 dark:text-slate-400">Sri Ganganagar, RJ</div>
+                        </div>
+                    </div>
+
+                    <!-- Primary CTAs -->
+                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                        <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-600/25 transition-all hover:-translate-y-0.5">
+                            <i data-lucide="layers" class="w-4 h-4"></i>
+                            <span>Explore Web &amp; GIS Systems</span>
+                        </a>
+                        <a href="#mobile-apps" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white dark:bg-civic-card hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 font-semibold text-sm transition-all hover:-translate-y-0.5">
+                            <i data-lucide="smartphone" class="w-4 h-4 text-emerald-500"></i>
+                            <span>Official Mobile Apps</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Civic Command System Terminal -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl bg-slate-900 dark:bg-civic-card border border-slate-700/80 dark:border-slate-800 shadow-2xl overflow-hidden">
+                        <!-- Terminal Header Bar -->
+                        <div class="flex items-center justify-between px-4 py-3 bg-slate-800/90 dark:bg-slate-900/90 border-b border-slate-700/80">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                <span class="ml-2 font-mono text-xs text-slate-400">doitc-padampur@rajasthan-gis:~</span>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-mono text-[10px]">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                ONLINE
+                            </span>
+                        </div>
+
+                        <!-- Interactive Terminal Tabs -->
+                        <div class="flex border-b border-slate-800 bg-slate-900/60 px-3 pt-2 gap-1 font-mono text-xs">
+                            <button onclick="switchTerminalTab('profile')" id="term-tab-profile" class="term-tab px-3 py-1.5 rounded-t-lg bg-slate-800 text-blue-400 border-t border-x border-slate-700 font-medium transition">
+                                profile.json
+                            </button>
+                            <button onclick="switchTerminalTab('gis')" id="term-tab-gis" class="term-tab px-3 py-1.5 rounded-t-lg text-slate-400 hover:text-slate-200 transition">
+                                spatial_stack.sh
+                            </button>
+                            <button onclick="switchTerminalTab('deploy')" id="term-tab-deploy" class="term-tab px-3 py-1.5 rounded-t-lg text-slate-400 hover:text-slate-200 transition">
+                                ci_cd.yml
+                            </button>
+                        </div>
+
+                        <!-- Terminal Body -->
+                        <div class="p-5 font-mono text-xs sm:text-[13px] leading-relaxed text-slate-300 space-y-3 min-h-[295px]">
+                            <!-- Tab 1: Profile JSON -->
+                            <div id="term-content-profile" class="term-pane space-y-2">
+                                <div class="text-slate-500">// Authenticated Civic Systems Architect</div>
+                                <div><span class="text-blue-400">"officer"</span>: <span class="text-emerald-400">"Satnam Singh"</span>,</div>
+                                <div><span class="text-blue-400">"designation"</span>: <span class="text-amber-300">"Programmer (w.e.f. 26-06-2026)"</span>,</div>
+                                <div><span class="text-blue-400">"department"</span>: <span class="text-emerald-400">"DoIT&amp;C, Govt. of Rajasthan"</span>,</div>
+                                <div><span class="text-blue-400">"service_since"</span>: <span class="text-emerald-400">"13-11-2013 (13+ Years)"</span>,</div>
+                                <div><span class="text-blue-400">"posting"</span>: <span class="text-emerald-400">"Panchayat Samiti Padampur, Sri Ganganagar"</span>,</div>
+                                <div><span class="text-blue-400">"core_stack"</span>: [</div>
+                                <div class="pl-4 text-amber-200">"Laravel 13", "React 19", "Flutter", "PostGIS", "BharatMaps"</div>
+                                <div>],</div>
+                                <div><span class="text-blue-400">"status"</span>: <span class="text-emerald-400">"Architecting Citizen-Centric e-Governance"</span></div>
+                            </div>
+
+                            <!-- Tab 2: Spatial Stack -->
+                            <div id="term-content-gis" class="term-pane hidden space-y-2.5">
+                                <div class="text-emerald-400">$ postgis-check --service udtaxbuddy-gis</div>
+                                <div class="text-slate-400">✔ SRID 4326 / EPSG:3857 Spatial Indexing: <span class="text-emerald-400">ACTIVE</span></div>
+                                <div class="text-slate-400">✔ BharatMaps &amp; Leaflet Tile Layers: <span class="text-emerald-400">SYNCED</span></div>
+                                <div class="text-slate-400">✔ Canal Warabandi Roster Engine (ebari): <span class="text-emerald-400">VERIFIED</span></div>
+                                <div class="text-slate-400">✔ eAbiyana Export Pipeline: <span class="text-blue-400">READY</span></div>
+                                <div class="pt-2 border-t border-slate-800 text-xs text-amber-300">
+                                    → Geospatial parcel lookup latency: 18ms (PostgreSQL + PostGIS)
+                                </div>
+                            </div>
+
+                            <!-- Tab 3: Deployment Pipeline -->
+                            <div id="term-content-deploy" class="term-pane hidden space-y-2">
+                                <div class="text-blue-400">name: <span class="text-slate-200">Production Civic Cloud Deploy</span></div>
+                                <div class="text-blue-400">infrastructure:</div>
+                                <div class="pl-3 text-slate-300">- Ubuntu VPS + CloudPanel + Nginx Reverse Proxy</div>
+                                <div class="pl-3 text-slate-300">- PM2 Process Manager &amp; Docker Containers</div>
+                                <div class="text-blue-400">pipeline:</div>
+                                <div class="pl-3 text-emerald-400">✓ GitHub Actions → Build React 19 / Vite Assets</div>
+                                <div class="pl-3 text-emerald-400">✓ Zero-Downtime rsync over SSH + Artisan Migrate</div>
+                                <div class="pl-3 text-amber-300">✓ Mobile Builds: Play Console &amp; App Store Connect</div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Quick Filter Jump Bar inside Card -->
+                        <div class="px-5 py-3 bg-slate-950/70 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-[11px] font-mono text-slate-400">Quick Jump:</span>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="jumpToProjectFilter('civic')" class="px-2.5 py-1 rounded-md bg-blue-500/15 hover:bg-blue-500/25 text-blue-300 font-mono text-[11px] transition">Civic &amp; GIS</button>
+                                <button onclick="jumpToProjectFilter('web')" class="px-2.5 py-1 rounded-md bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 font-mono text-[11px] transition">Governance Portals</button>
+                                <a href="#mobile-apps" class="px-2.5 py-1 rounded-md bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 font-mono text-[11px] transition">Mobile Apps</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         3. CAREER TIMELINE & GOVERNANCE IMPACT
+    ========================================================== -->
+    <section id="governance" class="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal max-w-3xl mb-14">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400 font-mono text-xs mb-3">
+                <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                <span>PUBLIC SERVICE &amp; DIGITAL ADMINISTRATION</span>
+            </div>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl text-slate-900 dark:text-white tracking-tight">
+                Career Milestones &amp; Grassroots e-Governance
+            </h2>
+            <p class="mt-3 text-slate-600 dark:text-slate-400 text-base sm:text-lg">
+                Serving the citizens of Rajasthan through the Department of Information Technology &amp; Communication (DoIT&amp;C)—combining administrative leadership at the block level with resilient IT infrastructure management.
+            </p>
+        </div>
+
+        <!-- Career Progression Timeline -->
+        <div class="reveal grid grid-cols-1 lg:grid-cols-3 gap-6 mb-16">
+            <!-- Milestone 1: Programmer -->
+            <div class="relative p-6 sm:p-7 rounded-2xl bg-white dark:bg-civic-card border-2 border-blue-500/50 dark:border-blue-500/50 shadow-lg shadow-blue-500/5 flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-mono text-xs font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            26-06-2026 – Present
+                        </span>
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-400 font-mono text-[11px] font-semibold">
+                            Current Post
+                        </span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">
+                        Programmer
+                    </h3>
+                    <p class="text-xs font-mono text-blue-600 dark:text-blue-400 mt-1">
+                        DoIT&amp;C, Government of Rajasthan
+                    </p>
+                    <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-2 flex items-center gap-1.5">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-500 shrink-0"></i>
+                        <span>Panchayat Samiti Padampur, Sri Ganganagar</span>
+                    </p>
+                    <p class="mt-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Promoted to Programmer effective June 26, 2026. Spearheading block-wide IT governance, digital public service delivery, departmental software architecture, network reliability, and technical supervision across Gram Panchayats.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Milestone 2: Assistant Programmer -->
+            <div class="relative p-6 sm:p-7 rounded-2xl bg-white dark:bg-civic-card border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-blue-500/10 text-blue-700 dark:text-blue-400 font-mono text-xs font-semibold">
+                            01-04-2018 – 25-06-2026
+                        </span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono text-[11px]">
+                            8+ Years
+                        </span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">
+                        Assistant Programmer
+                    </h3>
+                    <p class="text-xs font-mono text-blue-600 dark:text-blue-400 mt-1">
+                        DoIT&amp;C, Government of Rajasthan
+                    </p>
+                    <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-2 flex items-center gap-1.5">
+                        <i data-lucide="building-2" class="w-3.5 h-3.5 text-blue-500 shrink-0"></i>
+                        <span>Block IT Operations &amp; District Projects, Sri Ganganagar</span>
+                    </p>
+                    <p class="mt-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Promoted on April 1, 2018. Led block-level e-governance operations, Rajasthan Sampark monitoring, eMitra network inspections, election IT duties, and full-stack civic applications including UD Tax Buddy, Sinchai Mitra, and e-Bari.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Milestone 3: Informatic Assistant -->
+            <div class="relative p-6 sm:p-7 rounded-2xl bg-white dark:bg-civic-card border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs font-semibold">
+                            13-11-2013 – 31-03-2018
+                        </span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono text-[11px]">
+                            First Appointment
+                        </span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">
+                        Informatic Assistant
+                    </h3>
+                    <p class="text-xs font-mono text-blue-600 dark:text-blue-400 mt-1">
+                        DoIT&amp;C, Government of Rajasthan
+                    </p>
+                    <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-2 flex items-center gap-1.5">
+                        <i data-lucide="landmark" class="w-3.5 h-3.5 text-emerald-500 shrink-0"></i>
+                        <span>Government of Rajasthan IT Cadre</span>
+                    </p>
+                    <p class="mt-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Joined the Department of Information Technology &amp; Communication on November 13, 2013. Built foundational expertise in grassroots digital literacy, Jan Aadhaar/Bhamashah rollouts, kiosk onboarding, and departmental data digitization.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         5. FEATURED WEB & GIS SYSTEMS SHOWCASE (FILTERABLE + MODAL)
+    ========================================================== -->
+    <section id="projects" class="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 font-mono text-xs mb-3">
+                    <i data-lucide="folder-git-2" class="w-3.5 h-3.5"></i>
+                    <span>DEPLOYED SYSTEMS &amp; ARCHITECTURES</span>
+                </div>
+                <h2 class="font-display font-bold text-2xl sm:text-4xl text-slate-900 dark:text-white tracking-tight">
+                    Featured Civic-Tech, GIS &amp; Governance Portals
+                </h2>
+                <p class="mt-3 text-slate-600 dark:text-slate-400 text-base">
+                    Production systems built for municipal tax administration, canal irrigation scheduling, district campaign monitoring, and block-level citizen service delivery.
+                </p>
+            </div>
+
+            <!-- Project Category Filter Buttons -->
+            <div class="flex flex-wrap gap-2" id="project-filter-bar">
+                <button onclick="filterProjects('all')" data-filter="all" class="proj-filter-btn active px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-blue-600 text-white shadow-md shadow-blue-600/20 transition">
+                    All Systems (5)
+                </button>
+                <button onclick="filterProjects('civic')" data-filter="civic" class="proj-filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium bg-white dark:bg-civic-card text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 transition">
+                    Civic &amp; GIS
+                </button>
+                <button onclick="filterProjects('web')" data-filter="web" class="proj-filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium bg-white dark:bg-civic-card text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 transition">
+                    Governance Portals
+                </button>
+            </div>
+        </div>
+
+        <!-- Projects Grid (Populated via JS for clean modal inspection) -->
+        <div id="projects-grid" class="reveal grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Project cards injected dynamically -->
+        </div>
+    </section>
+
+    <!-- =========================================================
+         6. MOBILE APPLICATIONS & LIVE DISTRICT PORTALS
+    ========================================================== -->
+    <section id="mobile-apps" class="py-20 sm:py-24 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-600 dark:text-blue-400 font-mono text-xs mb-3">
+                        <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                        <span>ANDROID, iOS &amp; CITIZEN FIELD APPS</span>
+                    </div>
+                    <h2 class="font-display font-bold text-2xl sm:text-4xl text-slate-900 dark:text-white tracking-tight">
+                        Official Mobile Applications &amp; Live Portals
+                    </h2>
+                    <p class="mt-3 text-slate-600 dark:text-slate-400 text-base sm:text-lg">
+                        Cross-platform Flutter and native mobile applications deployed for Sri Ganganagar district administration, irrigation water regulation, urban tax surveys, and field personnel operations—with direct links to Google Play Store, Apple App Store, and official web portals.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Mobile Apps Grid -->
+            <div class="reveal grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- App 1: Sinchai Mitra -->
+                <div class="rounded-2xl bg-white dark:bg-civic-card border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 p-6 shadow-sm flex flex-col justify-between transition">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-md shadow-emerald-500/20 shrink-0">
+                                    <i data-lucide="droplets" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Sinchai Mitra</h3>
+                                    <p class="text-xs font-mono text-emerald-600 dark:text-emerald-400">Water Resources Dept., SGNR</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-mono text-[10px] font-semibold">Android &amp; iOS</span>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Official irrigation information app for Gang Canal farmers in Sri Ganganagar. Provides real-time canal regulation data, live water levels, and instant canal opening/closing alerts.
+                        </p>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
+                        <div class="grid grid-cols-2 gap-2">
+                            <a href="https://play.google.com/store/apps/details?id=nic.ganganagar.sinchaimitra" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-emerald-600 text-white font-mono text-[11px] font-semibold transition">
+                                <i data-lucide="play" class="w-3.5 h-3.5 text-emerald-400"></i>
+                                <span>Google Play</span>
+                            </a>
+                            <a href="https://apps.apple.com/in/app/sinchai-mitra/id6815115166" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-blue-600 text-white font-mono text-[11px] font-semibold transition">
+                                <i data-lucide="smartphone" class="w-3.5 h-3.5 text-blue-400"></i>
+                                <span>App Store</span>
+                            </a>
+                        </div>
+                        <a href="https://portal.sinchaimitra.in/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-mono text-[11px] font-semibold transition">
+                            <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+                            <span>portal.sinchaimitra.in</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- App 2: UD Tax Buddy -->
+                <div class="rounded-2xl bg-white dark:bg-civic-card border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 p-6 shadow-sm flex flex-col justify-between transition">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-blue-500/20 shrink-0">
+                                    <i data-lucide="map-pinned" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">UD Tax Buddy</h3>
+                                    <p class="text-xs font-mono text-blue-600 dark:text-blue-400">Municipal Council, SGNR</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-700 dark:text-blue-400 font-mono text-[10px] font-semibold">iOS &amp; Web GIS</span>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Urban Development Tax &amp; GIS property survey app for Sri Ganganagar. Features interactive BharatMaps/Leaflet parcel mapping, live GPS survey tracking, DLC rate calculation, and digital tax receipts.
+                        </p>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
+                        <a href="https://apps.apple.com/in/app/udtaxbuddy/id6817219101" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-blue-600 text-white font-mono text-[11px] font-semibold transition">
+                            <i data-lucide="smartphone" class="w-3.5 h-3.5 text-blue-400"></i>
+                            <span>Download on Apple App Store</span>
+                        </a>
+                        <a href="https://udtaxbuddy.com/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 text-blue-700 dark:text-blue-300 border border-blue-500/30 font-mono text-[11px] font-semibold transition">
+                            <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+                            <span>udtaxbuddy.com</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- App 3: eabiyana -->
+                <div class="rounded-2xl bg-white dark:bg-civic-card border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 p-6 shadow-sm flex flex-col justify-between transition">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white flex items-center justify-center shadow-md shadow-cyan-500/20 shrink-0">
+                                    <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">eabiyana</h3>
+                                    <p class="text-xs font-mono text-cyan-600 dark:text-cyan-400">Water Resources Dept., SGNR</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 font-mono text-[10px] font-semibold">Android App</span>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Digital irrigation revenue and crop-area assessment mobile utility for Sri Ganganagar farmers and patwaris. Simplifies khata/land records, irrigation water tax (abiyana) lookup, and digital ledger verification.
+                        </p>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
+                        <a href="https://play.google.com/store/apps/details?id=nic.ganganagar.abhiyana" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-emerald-600 text-white font-mono text-[11px] font-semibold transition">
+                            <i data-lucide="play" class="w-3.5 h-3.5 text-emerald-400"></i>
+                            <span>Get it on Google Play</span>
+                        </a>
+                        <a href="https://ebari.in/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 font-mono text-[11px] font-semibold transition">
+                            <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+                            <span>Linked Portal: ebari.in</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- App 4: e-Bari (Digital Barabandi) -->
+                <div class="rounded-2xl bg-white dark:bg-civic-card border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 p-6 shadow-sm flex flex-col justify-between transition">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
+                                    <i data-lucide="calendar-clock" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">e-Bari (Digital Barabandi)</h3>
+                                    <p class="text-xs font-mono text-indigo-600 dark:text-indigo-400">District Collectorate &amp; WRD</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 font-mono text-[10px] font-semibold">Mobile Web &amp; App</span>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Automated canal Warabandi / Barabandi scheduling platform for Sri Ganganagar. Calculates exact rotational water turn durations per bigha/hectare, generates PDF rosters, and exports eabiyana records.
+                        </p>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800">
+                        <a href="https://ebari.in/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-mono text-xs font-semibold transition">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            <span>Launch ebari.in</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- App 5: NMBA Sri Ganganagar -->
+                <div class="rounded-2xl bg-white dark:bg-civic-card border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 p-6 shadow-sm flex flex-col justify-between transition">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center shadow-md shadow-amber-500/20 shrink-0">
+                                    <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">NMBA Sri Ganganagar</h3>
+                                    <p class="text-xs font-mono text-amber-600 dark:text-amber-400">District Administration, SGNR</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-700 dark:text-amber-400 font-mono text-[10px] font-semibold">Field Reporting</span>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Nasha Mukt Bharat Abhiyan district campaign portal and field reporting system. Tracks school/college awareness workshops, geo-tagged event uploads, citizen pledges, and block-wise executive analytics.
+                        </p>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800">
+                        <a href="https://nmbasgnr.com/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-mono text-xs font-semibold transition">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            <span>Launch nmbasgnr.com</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- App 6: Election Buddy & Kisan Mitra -->
+                <div class="rounded-2xl bg-white dark:bg-civic-card border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 p-6 shadow-sm flex flex-col justify-between transition">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-600 to-pink-600 text-white flex items-center justify-center shadow-md shadow-purple-500/20 shrink-0">
+                                    <i data-lucide="vote" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Election Buddy &amp; Kisan Mitra</h3>
+                                    <p class="text-xs font-mono text-purple-600 dark:text-purple-400">District IT Initiatives, SGNR</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-700 dark:text-purple-400 font-mono text-[10px] font-semibold">Civic Utilities</span>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Specialized district IT utilities developed for polling personnel duty assignment, training schedules, postal ballot tracking, and farmer digital agricultural advisory across Sri Ganganagar.
+                        </p>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800">
+                        <button onclick="openProjectModal('civic-suite')" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-purple-600 text-white font-mono text-xs font-semibold transition">
+                            <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+                            <span>View Technical Details</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         7. FOOTER & OFFICIAL / PROFESSIONAL CONTACT SECTION
+    ========================================================== -->
+    <footer id="contact" class="py-16 sm:py-20 bg-white dark:bg-civic-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 dark:from-civic-card dark:via-slate-900 dark:to-blue-950/70 border border-slate-800 p-8 sm:p-12 text-white shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 font-mono text-xs">
+                            <i data-lucide="building" class="w-3.5 h-3.5"></i>
+                            <span>OFFICIAL &amp; TECHNICAL CORRESPONDENCE</span>
+                        </div>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">
+                            Connect Regarding Civic-Tech, GIS &amp; Software Architecture
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+                            Available for inter-departmental e-governance collaborations, GIS platform consultations, and technical discussions across Rajasthan.
+                        </p>
+
+                        <!-- Quick Copy-to-Clipboard Office Badges -->
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button onclick="copyText('Satnam Singh, Programmer, DoIT&C, Panchayat Samiti Padampur, District Sri Ganganagar, Rajasthan', 'Office Designation & Posting')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-mono text-slate-200 transition">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-400"></i>
+                                <span>PS Padampur, Sri Ganganagar (RJ)</span>
+                                <i data-lucide="copy" class="w-3.5 h-3.5 text-slate-400"></i>
+                            </button>
+
+                            <button onclick="copyText('Department of Information Technology & Communication (DoIT&C), Government of Rajasthan', 'Department Name')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-mono text-slate-200 transition">
+                                <i data-lucide="landmark" class="w-3.5 h-3.5 text-emerald-400"></i>
+                                <span>DoIT&amp;C, Govt. of Rajasthan</span>
+                                <i data-lucide="copy" class="w-3.5 h-3.5 text-slate-400"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col justify-end gap-3.5">
+                        <button onclick="openContactModal()" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-600/30 transition">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>Send a Direct Message</span>
+                        </button>
+                        <a href="#mobile-apps" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-medium text-sm transition">
+                            <i data-lucide="smartphone" class="w-4 h-4 text-emerald-400"></i>
+                            <span>Explore Official Mobile Apps</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright & Metadata Bar -->
+            <div class="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400 font-mono">
+                <div>
+                    &copy; <span id="current-year"></span> Satnam Singh • Programmer, DoIT&amp;C, Government of Rajasthan.
+                </div>
+                <div class="flex items-center gap-4">
+                    <span>Padampur • Sri Ganganagar</span>
+                    <span class="text-emerald-500">● Systems Operational</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         PROJECT ARCHITECTURE INSPECTION MODAL
+    ========================================================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="relative w-full max-w-2xl rounded-2xl bg-white dark:bg-civic-card border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden animate-[fadeIn_0.2s_ease-out]">
+            <!-- Modal Header -->
+            <div class="flex items-start justify-between p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70">
+                <div>
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <span id="modal-category" class="px-2.5 py-0.5 rounded-md bg-blue-500/15 text-blue-600 dark:text-blue-400 font-mono text-xs font-semibold"></span>
+                        <span id="modal-domain" class="font-mono text-xs text-emerald-600 dark:text-emerald-400"></span>
+                    </div>
+                    <h3 id="modal-title" class="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white"></h3>
+                </div>
+                <button onclick="closeProjectModal()" aria-label="Close Modal" class="p-2 rounded-xl text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+                <div>
+                    <h4 class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">System Overview &amp; Civic Impact</h4>
+                    <p id="modal-description" class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">
+                    <h4 class="font-mono text-xs uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-2">Role &amp; Architectural Ownership</h4>
+                    <p id="modal-role" class="text-sm text-slate-700 dark:text-slate-300"></p>
+                </div>
+
+                <div>
+                    <h4 class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Key Technical Highlights</h4>
+                    <ul id="modal-highlights" class="space-y-2 text-sm text-slate-700 dark:text-slate-300"></ul>
+                </div>
+
+                <div>
+                    <h4 class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Technology Stack</h4>
+                    <div id="modal-stack" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-6 py-4 bg-slate-50 dark:bg-slate-900/70 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <a id="modal-live-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-mono font-semibold transition">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    <span>Visit Live Domain</span>
+                </a>
+                <button onclick="closeProjectModal()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-mono hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    Close Inspector
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         INTERACTIVE CONTACT MESSAGE MODAL
+    ========================================================== -->
+    <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="relative w-full max-w-lg rounded-2xl bg-white dark:bg-civic-card border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between p-6 border-b border-slate-200 dark:border-slate-800">
+                <div>
+                    <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">Send a Professional Message</h3>
+                    <p class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">To: Satnam Singh • Programmer (DoIT&amp;C)</p>
+                </div>
+                <button onclick="closeContactModal()" aria-label="Close Contact Form" class="p-2 rounded-xl text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="portfolio-contact-form" onsubmit="handleContactSubmit(event)" class="p-6 space-y-4">
+                <div>
+                    <label for="sender-name" class="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">Your Name / Office</label>
+                    <input type="text" id="sender-name" required placeholder="e.g., Rajesh Sharma, Block Development Officer" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label for="sender-subject" class="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">Inquiry Category</label>
+                    <select id="sender-subject" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-blue-500">
+                        <option value="Civic-Tech & e-Governance">Civic-Tech &amp; e-Governance Collaboration</option>
+                        <option value="GIS & Spatial Systems">GIS &amp; Spatial Systems Architecture</option>
+                        <option value="Full-Stack Web / Mobile">Full-Stack Web &amp; Flutter Consultation</option>
+                        <option value="General Professional Inquiry">General Professional Inquiry</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="sender-message" class="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">Message Details</label>
+                    <textarea id="sender-message" rows="4" required placeholder="Write your message or project details here..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"></textarea>
+                </div>
+                <div class="pt-2 flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeContactModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
+                    <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-mono font-semibold shadow-md transition">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span>Transmit Message</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT APPLICATION LOGIC
+    ========================================================== -->
+    <script>
+        // Project Data Repository
+        const PROJECTS = [
+            {
+                id: 'udtaxbuddy',
+                title: 'UD Tax Buddy',
+                domain: 'udtaxbuddy.com',
+                url: 'https://udtaxbuddy.com/',
+                category: 'civic',
+                categoryLabel: 'Civic & GIS',
+                accent: 'blue',
+                icon: 'map-pinned',
+                summary: 'Urban Development Tax administration ecosystem for Sri Ganganagar combining BharatMaps & Leaflet GIS parcel mapping, PostGIS spatial queries, a Laravel 13 + React 19 web portal, and a companion iOS/Flutter field survey app.',
+                role: 'Lead Full-Stack & GIS Systems Architect — Designed the spatial database schema, BharatMaps/Leaflet parcel visualization layers, DLC tax assessment engine, and companion mobile survey client.',
+                highlights: [
+                    'Integrated BharatMaps and Leaflet.js interactive vector overlays for accurate municipal property parcel identification in Sri Ganganagar.',
+                    'Engineered high-speed PostGIS spatial indexing and polygon containment queries in PostgreSQL for ward and zone tax assessment.',
+                    'Published companion mobile app on Apple App Store (ID: 6817219101) alongside the udtaxbuddy.com web portal.'
+                ],
+                stack: ['Laravel 13', 'React 19', 'Inertia.js', 'PostgreSQL', 'PostGIS', 'BharatMaps', 'Leaflet', 'Flutter']
+            },
+            {
+                id: 'sinchaimitra',
+                title: 'Sinchai Mitra',
+                domain: 'portal.sinchaimitra.in',
+                url: 'https://portal.sinchaimitra.in/',
+                category: 'civic',
+                categoryLabel: 'Civic & GIS',
+                accent: 'emerald',
+                icon: 'droplets',
+                summary: 'Production irrigation and water management web portal (portal.sinchaimitra.in) and cross-platform Android & iOS mobile apps deployed for Water Resources Department, Sri Ganganagar to track Gang Canal regulation and live water levels.',
+                role: 'Full-Stack & Mobile Architect — Built the backend APIs, administrative dashboards, and citizen-facing Android/iOS apps for canal opening/closing alerts.',
+                highlights: [
+                    'Live web portal at portal.sinchaimitra.in paired with official apps on Google Play (nic.ganganagar.sinchaimitra) and Apple App Store (ID: 6815115166).',
+                    'Delivers real-time Gang Canal water levels, regulation schedules, and timely alerts to farmers across Sri Ganganagar.',
+                    'Engineered for low-bandwidth rural connectivity with responsive web views and native mobile performance.'
+                ],
+                stack: ['Laravel', 'MySQL', 'REST API', 'Flutter', 'Android & iOS', 'Nginx']
+            },
+            {
+                id: 'ebari',
+                title: 'e-Bari & eabiyana',
+                domain: 'ebari.in',
+                url: 'https://ebari.in/',
+                category: 'civic',
+                categoryLabel: 'Civic & GIS',
+                accent: 'cyan',
+                icon: 'calendar-clock',
+                summary: 'Canal irrigation scheduling (Warabandi / Barabandi) platform at ebari.in paired with the eabiyana Android app (nic.ganganagar.abhiyana) for automated rotational water turn calculations and digital irrigation revenue records.',
+                role: 'Creator & Principal Engineer — Architected the rotational Barabandi time-slot algorithm, PDF roster generator, and eabiyana assessment workflows.',
+                highlights: [
+                    'Automates complex canal chak Warabandi turn calculations down to exact minute allocations per bigha/hectare.',
+                    'Generates print-ready official Warabandi rosters and integrates seamlessly with eabiyana land & water tax records.',
+                    'Accessible via ebari.in and the official eabiyana Android application on Google Play.'
+                ],
+                stack: ['Laravel', 'React', 'Flutter', 'eabiyana Android', 'PDF Generation', 'PostgreSQL']
+            },
+            {
+                id: 'nmba',
+                title: 'Nasha Mukt Bharat Abhiyan (SGNR)',
+                domain: 'nmbasgnr.com',
+                url: 'https://nmbasgnr.com/',
+                category: 'web',
+                categoryLabel: 'Governance Portals',
+                accent: 'amber',
+                icon: 'bar-chart-3',
+                summary: 'District-level campaign monitoring, geo-tagged awareness reporting, and real-time administrative analytics portal (nmbasgnr.com) built for Sri Ganganagar district administration.',
+                role: 'Lead Developer — Built the multi-role reporting portal and Filament v4 executive analytics dashboard.',
+                highlights: [
+                    'Powered by Laravel and Filament v4 to provide real-time block-wise and department-wise campaign KPIs.',
+                    'Supports field event submissions with photographic proof, participant metrics, and automated district summary reports.',
+                    'Hardened with role-based access control for block nodal officers and district administrators.'
+                ],
+                stack: ['Laravel 12', 'Filament v4', 'Tailwind CSS', 'MySQL', 'CloudPanel']
+            },
+            {
+                id: 'civic-suite',
+                title: 'Election Buddy & Block e-Governance Suite',
+                domain: 'PS Padampur • Sri Ganganagar',
+                url: '#mobile-apps',
+                category: 'web',
+                categoryLabel: 'Governance Portals',
+                accent: 'purple',
+                icon: 'shield-check',
+                summary: 'Suite of district election logistics utilities (Election Buddy, Postal Buddy, Kisan Mitra) and block-level e-governance operations across Panchayat Samiti Padampur.',
+                role: 'Programmer (DoIT&C) — Designed polling personnel duty management workflows and supervised block-wide digital service delivery.',
+                highlights: [
+                    'Election Buddy & Postal Buddy: Streamlines polling party duty lookups, training schedules, and postal ballot logistics.',
+                    'Kisan Mitra: Digital utility supporting rural cultivators with agricultural scheme and irrigation information.',
+                    'Block IT Governance: Supervising Rajasthan Sampark, eMitra/eMitra Plus kiosks, Jan Aadhaar, and SIR-2025 election IT operations.'
+                ],
+                stack: ['Flutter', 'Node.js / Express', 'Laravel', 'Rajasthan SSO', 'eMitra / Sampark']
+            }
+        ];
+
+        // Render Project Cards
+        function renderProjects(filter = 'all') {
+            const grid = document.getElementById('projects-grid');
+            const filtered = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
+
+            grid.innerHTML = filtered.map(project => {
+                const stackBadges = project.stack.slice(0, 4).map(tech => 
+                    `<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 font-mono text-[11px] border border-slate-200/70 dark:border-slate-700/70">${tech}</span>`
+                ).join('');
+
+                const extraCount = project.stack.length > 4 
+                    ? `<span class="px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400 font-mono text-[11px]">+${project.stack.length - 4}</span>` 
+                    : '';
+
+                const domainTag = project.url.startsWith('http')
+                    ? `<a href="${project.url}" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 hover:underline truncate max-w-[175px]" title="${project.domain}">${project.domain} ↗</a>`
+                    : `<span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 truncate max-w-[175px]" title="${project.domain}">${project.domain}</span>`;
+
+                return `
+                    <article class="group rounded-2xl bg-white dark:bg-civic-card border border-slate-200 dark:border-slate-800 hover:border-blue-500/60 dark:hover:border-blue-500/50 p-6 shadow-sm hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-500/10 text-blue-700 dark:text-blue-400 font-mono text-xs font-medium">
+                                    <i data-lucide="${project.icon}" class="w-3.5 h-3.5"></i>
+                                    ${project.categoryLabel}
+                                </span>
+                                ${domainTag}
+                            </div>
+
+                            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                                ${project.title}
+                            </h3>
+
+                            <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                ${project.summary}
+                            </p>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-200/80 dark:border-slate-800 space-y-4">
+                            <div class="flex flex-wrap gap-1.5">
+                                ${stackBadges}
+                                ${extraCount}
+                            </div>
+
+                            <button onclick="openProjectModal('${project.id}')" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-blue-600 dark:hover:bg-blue-600 text-white font-mono text-xs font-semibold transition-colors">
+                                <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+                                <span>Inspect Architecture</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Filter Projects Handler
+        function filterProjects(category) {
+            document.querySelectorAll('.proj-filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = 'proj-filter-btn active px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-blue-600 text-white shadow-md shadow-blue-600/20 transition';
+                } else {
+                    btn.className = 'proj-filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium bg-white dark:bg-civic-card text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 transition';
+                }
+            });
+            renderProjects(category);
+        }
+
+        // Jump from Hero Terminal to Filtered Projects
+        function jumpToProjectFilter(category) {
+            filterProjects(category);
+            document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Filter Tech Stack Cards
+        function filterStack(category) {
+            document.querySelectorAll('.stack-btn').forEach(btn => {
+                btn.className = 'stack-btn px-3.5 py-2 rounded-xl text-xs font-mono font-medium bg-white dark:bg-civic-card text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 transition';
+            });
+            event.target.className = 'stack-btn active px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-blue-600 text-white shadow-sm transition';
+
+            document.querySelectorAll('.stack-card').forEach(card => {
+                if (category === 'all' || card.dataset.stackCat === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Hero Terminal Tab Switcher
+        function switchTerminalTab(tabName) {
+            document.querySelectorAll('.term-tab').forEach(t => {
+                t.className = 'term-tab px-3 py-1.5 rounded-t-lg text-slate-400 hover:text-slate-200 transition';
+            });
+            document.getElementById(`term-tab-${tabName}`).className = 'term-tab px-3 py-1.5 rounded-t-lg bg-slate-800 text-blue-400 border-t border-x border-slate-700 font-medium transition';
+
+            document.querySelectorAll('.term-pane').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`term-content-${tabName}`).classList.remove('hidden');
+        }
+
+        // Project Architecture Modal Controls
+        function openProjectModal(projectId) {
+            const project = PROJECTS.find(p => p.id === projectId);
+            if (!project) return;
+
+            document.getElementById('modal-category').textContent = project.categoryLabel;
+            document.getElementById('modal-domain').textContent = project.domain;
+            document.getElementById('modal-title').textContent = project.title;
+            document.getElementById('modal-description').textContent = project.summary;
+            document.getElementById('modal-role').textContent = project.role;
+
+            document.getElementById('modal-highlights').innerHTML = project.highlights.map(item => `
+                <li class="flex items-start gap-2.5">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+                    <span>${item}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('modal-stack').innerHTML = project.stack.map(tech => `
+                <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-mono text-xs border border-slate-200 dark:border-slate-700">${tech}</span>
+            `).join('');
+
+            const liveLink = document.getElementById('modal-live-link');
+            if (project.url.startsWith('http')) {
+                liveLink.href = project.url;
+                liveLink.classList.remove('hidden');
+            } else {
+                liveLink.classList.add('hidden');
+            }
+
+            const modal = document.getElementById('project-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Contact Modal Controls
+        function openContactModal() {
+            const modal = document.getElementById('contact-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeContactModal() {
+            const modal = document.getElementById('contact-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('sender-name').value.trim();
+            closeContactModal();
+            document.getElementById('portfolio-contact-form').reset();
+            showToast(`Thank you, ${name}. Your message has been logged for Satnam Singh.`);
+        }
+
+        // Clipboard Copy Helper (Uses execCommand fallback for iframe compatibility)
+        function copyText(text, label) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(`Copied ${label} to clipboard`);
+            } catch (err) {
+                showToast(`Unable to copy ${label}`);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Toast Notification System (Zero alert() calls)
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-800 text-white border border-slate-700 shadow-xl font-mono text-xs transform transition-all duration-300 translate-y-2 opacity-0';
+            toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // Theme Toggle (Dark Civic Command Mode <-> Light Official Gov-Tech Mode)
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        themeToggleBtn.addEventListener('click', () => {
+            const htmlEl = document.documentElement;
+            htmlEl.classList.toggle('dark');
+            const isDark = htmlEl.classList.contains('dark');
+            localStorage.setItem('satnam-portfolio-theme', isDark ? 'dark' : 'light');
+            showToast(isDark ? 'Switched to Civic Command Dark Mode' : 'Switched to Official Gov-Tech Light Mode');
+        });
+
+        // Mobile Navigation Drawer Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Close Modals on Backdrop Click or Escape Key
+        window.addEventListener('click', (e) => {
+            if (e.target.id === 'project-modal') closeProjectModal();
+            if (e.target.id === 'contact-modal') closeContactModal();
+        });
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeProjectModal();
+                closeContactModal();
+            }
+        });
+
+        // Scroll Reveal Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Initialize Page
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('satnam-portfolio-theme');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+            }
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            renderProjects('all');
+            lucide.createIcons();
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
